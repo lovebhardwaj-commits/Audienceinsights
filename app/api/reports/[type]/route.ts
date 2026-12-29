@@ -172,7 +172,7 @@ async function runStreamingReport(
     }
     case "campaign-overlap": {
       const level = (searchParams.get("level") as OverlapLevel) ?? "campaign";
-      const topN = Number(searchParams.get("topN") ?? 15);
+      const topN = Number(searchParams.get("topN") ?? 20);
       return getCampaignOverlapReport(token, accountId, range, { level, topN, minReach: 1000 }, emit, emitPartial);
     }
     case "creative-churn": {

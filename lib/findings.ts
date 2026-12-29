@@ -20,6 +20,16 @@ export interface Finding {
   moneyAtStake?: number;
 }
 
+export const REPORT_LABELS: Record<string, string> = {
+  "net-new-reach": "New Reach",
+  "campaign-overlap": "Overlap",
+  "conversion-windows": "Conv. Windows",
+  "audience-segments": "Segments",
+  "frequency": "Frequency",
+  "creative-churn": "Creative Churn",
+  "partnership-ads": "Partnership",
+};
+
 /** Rank: money-at-stake first (desc), then severity weight. */
 const SEV_WEIGHT: Record<FindingSeverity, number> = { critical: 3, warning: 2, info: 1, good: 0 };
 export function rankFindings(findings: Finding[]): Finding[] {
@@ -51,7 +61,7 @@ export function overlapFindings(report: CampaignOverlapReport, prefix: string | 
       report: "campaign-overlap",
       headline: `You paid to reach ${formatCompactNumber(sumReaches)} but reached ${formatCompactNumber(accountReach)} people`,
       detail: `The average person was covered ${coverage.toFixed(1)}× across your ${report.level}s.`,
-      action: "Add exclusion audiences between your highest-overlap campaigns to stop paying for the same people twice.",
+      action: "Open Meta Ads Manager → go to your top-spending campaign → Ad Set → Audience → Exclude → Custom Audiences → select 'All Purchasers' or create one from your other campaigns' audiences. Repeat for the next 2-3 biggest campaigns.",
     });
   }
 
@@ -67,7 +77,7 @@ export function overlapFindings(report: CampaignOverlapReport, prefix: string | 
         entityId: e.id,
         headline: `${formatCurrencyCompact(wasted)} re-reaching people other campaigns already covered`,
         detail: `"${distinguishing(e.name, prefix)}" is only ${formatPercent(uniquePct)} unique on ${formatCurrencyCompact(e.spend)} of spend.`,
-        action: "Add exclusion audiences or consolidate this into an overlapping campaign.",
+        action: "In Ads Manager, open this campaign's ad set → Audience section → click Exclude → add a Custom Audience of people reached by your other top campaigns. If overlap is above 75%, consider pausing this campaign and merging its budget into the overlapping one.",
         moneyAtStake: wasted,
       });
     }
@@ -81,7 +91,7 @@ export function overlapFindings(report: CampaignOverlapReport, prefix: string | 
       entityId: best.id,
       headline: "Your campaigns are reaching distinct audiences",
       detail: `Top performer "${distinguishing(best.name, prefix)}" is ${formatPercent(100 - best.overlapPct)} unique — little wasted overlap.`,
-      action: "Keep the current audience separation as you scale spend.",
+      action: "No changes needed. Your campaigns are targeting distinct people. As you increase budgets, re-check this report monthly — overlap tends to creep up with higher spend.",
     });
   }
   return findings;
@@ -105,7 +115,7 @@ export function frequencyFindings(report: FrequencyReport, prefix: string | null
         entityId: c.id,
         headline: `${peak.toFixed(1)}× frequency for ${maxRun} straight weeks`,
         detail: `"${distinguishing(c.name, prefix)}" is showing the same people ads far past the fatigue point.`,
-        action: "Set a 3–4× weekly frequency cap or rotate in fresh creative.",
+        action: "In Ads Manager, open this campaign → Budget & Schedule → set a frequency cap of 3-4 per week (if using Reach objective). For other objectives: reduce daily budget by 30-40%, or pause and launch a new ad set with fresh creative targeting the same audience.",
       });
     }
   }
@@ -115,7 +125,7 @@ export function frequencyFindings(report: FrequencyReport, prefix: string | null
       report: "frequency",
       headline: "No campaign is overexposing your audience",
       detail: "Every campaign stayed below 5× weekly frequency this period.",
-      action: "Keep monitoring as you raise budgets — frequency climbs with spend.",
+      action: "No changes needed. Keep checking this report as you scale — frequency creeps up when budgets increase without expanding the audience.",
     });
   }
   return findings;
@@ -132,7 +142,7 @@ export function conversionFindings(report: ConversionWindowsReport): Finding[] {
       report: "conversion-windows",
       headline: `${sameDayAvg.toFixed(0)}% of purchases land same-day`,
       detail: "1-day attribution already captures most of your value — your window choice isn't distorting ROAS much.",
-      action: "Trust your 1-day ROAS for daily decisions; reserve 28-day for launch retrospectives.",
+      action: "When checking daily ROAS in Ads Manager, use 1-day click attribution — it's capturing most of your value. Switch to 28-day click only when reviewing campaign launches or making big budget decisions.",
     }];
   }
   return [{
@@ -140,7 +150,7 @@ export function conversionFindings(report: ConversionWindowsReport): Finding[] {
     report: "conversion-windows",
     headline: `${(100 - sameDayAvg).toFixed(0)}% of purchases take more than a day`,
     detail: "A meaningful share of conversions close after the click day — 1-day ROAS understates true performance.",
-    action: "Use the 7-day window for budget decisions on considered purchases.",
+    action: "In Ads Manager → Columns → Customize Columns → set attribution window to 7-day click for budget decisions. Your 1-day ROAS is understating true performance — people are buying after thinking it over.",
   }];
 }
 
@@ -157,7 +167,7 @@ export function netNewFindings(report: { months: NetNewMonthLike[] }): Finding[]
       report: "net-new-reach",
       headline: `Only ${formatPercent(latest.netNewPct)} of last month's reach was new people`,
       detail: `You're increasingly paying to re-reach the same audience at ${formatCurrencyCompact(latest.costPer1kNetNew)} per 1K net-new.`,
-      action: "Broaden targeting or refresh creative to open up untapped audience.",
+      action: "In Ads Manager, pick your top 2-3 spending campaigns → Ad Set → Audience → switch from narrow interest targeting to Advantage+ Audience or broad targeting. Also upload 3-5 new creative variants — the algorithm needs fresh ads to find new people.",
     });
   } else {
     findings.push({
@@ -165,7 +175,7 @@ export function netNewFindings(report: { months: NetNewMonthLike[] }): Finding[]
       report: "net-new-reach",
       headline: `${formatPercent(latest.netNewPct)} of last month's reach was genuinely new`,
       detail: "Your prospecting is still finding fresh audience rather than recycling it.",
-      action: "Maintain the current prospecting-to-retargeting budget split.",
+      action: "No changes needed. Your prospecting is healthy — keep the current budget split between prospecting and retargeting campaigns. Re-check next month to make sure this holds.",
     });
   }
   return findings;

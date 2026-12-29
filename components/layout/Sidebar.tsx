@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   HomeIcon,
-  DashboardIcon,
   PenToolIcon,
   FolderIcon,
   BellIcon,
@@ -23,15 +22,7 @@ interface MenuItem {
 }
 
 const MENU: MenuItem[] = [
-  { label: "Home", icon: HomeIcon, href: "/reports/net-new-reach" },
-  {
-    label: "Dashboard",
-    icon: DashboardIcon,
-    children: [
-      { label: "Creative Performance", href: "#" },
-      { label: "Brand Analysis", href: "#" },
-    ],
-  },
+  { label: "Home", icon: HomeIcon, href: "/dashboard" },
   { label: "Ads", icon: PenToolIcon, href: "#" },
   { label: "My Collection", collapsedLabel: "My", icon: FolderIcon, href: "#" },
   { label: "Alerts", icon: BellIcon, href: "#" },

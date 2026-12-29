@@ -153,10 +153,10 @@ export default function DashboardPage() {
       {!allInitial && (
         <>
           <div className="mt-4">
-            <VerdictBanner findings={allFindings} loading={anyLoading && allFindings.length === 0} />
+            <VerdictBanner findings={allFindings} loading={anyLoading && allFindings.length === 0} dashboard />
           </div>
 
-          <FindingsStrip findings={allFindings} loading={anyLoading && allFindings.length === 0} showReportTag />
+          <FindingsStrip findings={allFindings} loading={anyLoading && allFindings.length === 0} dashboard />
 
           {/* Report Quick Links */}
           <div className="mt-8">

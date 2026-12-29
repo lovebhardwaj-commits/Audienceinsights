@@ -6,17 +6,32 @@ import { formatCurrencyCompact } from "@/lib/format";
 interface VerdictBannerProps {
   findings: Finding[];
   loading?: boolean;
+  /** When true, deduplicates by report and only counts critical/warning */
+  dashboard?: boolean;
 }
 
-export function VerdictBanner({ findings, loading = false }: VerdictBannerProps) {
+export function VerdictBanner({ findings, loading = false, dashboard = false }: VerdictBannerProps) {
   if (loading) {
     return (
       <div className="h-14 animate-pulse rounded-[10px] border border-hairline bg-surface-card" />
     );
   }
 
-  const critical = findings.filter((f) => f.severity === "critical");
-  const warnings = findings.filter((f) => f.severity === "warning");
+  let actionable = findings.filter((f) => f.severity === "critical" || f.severity === "warning");
+
+  if (dashboard) {
+    const seen = new Map<string, Finding>();
+    for (const f of actionable) {
+      const existing = seen.get(f.report);
+      if (!existing || (f.moneyAtStake ?? 0) > (existing.moneyAtStake ?? 0)) {
+        seen.set(f.report, f);
+      }
+    }
+    actionable = [...seen.values()];
+  }
+
+  const critical = actionable.filter((f) => f.severity === "critical");
+  const warnings = actionable.filter((f) => f.severity === "warning");
   const issueCount = critical.length + warnings.length;
   const totalAtStake = critical.reduce((s, f) => s + (f.moneyAtStake ?? 0), 0);
 

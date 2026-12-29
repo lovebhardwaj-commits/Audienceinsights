@@ -30,10 +30,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             marginTop: "2px",
           }}
         >
-          <div className="flex items-center gap-3 px-6 pt-4 pb-2 lg:px-8">
+          <div className="flex items-center gap-3 px-5 pt-3 pb-1.5 lg:px-6">
             <AccountSelector />
           </div>
-          <div className="px-6 py-3 lg:px-8">
+          <div className="px-5 py-2 lg:px-6">
             {children}
           </div>
         </main>

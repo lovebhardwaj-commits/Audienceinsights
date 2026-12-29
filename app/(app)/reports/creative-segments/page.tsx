@@ -154,7 +154,7 @@ export default function CreativeSegmentsPage() {
               className={`rounded-[8px] px-3 py-1 text-sm font-medium transition-colors ${
                 level === l.key ? "text-white" : "text-ink-secondary hover:text-ink"
               }`}
-              style={level === l.key ? { background: "linear-gradient(135deg, #AF46FD, #DA3BC2, #F4349D)" } : {}}
+              style={level === l.key ? { background: "#1E40AF" } : {}}
             >
               {l.label}
             </button>

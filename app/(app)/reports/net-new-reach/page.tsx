@@ -210,7 +210,7 @@ export default function NetNewReachPage() {
               className={`rounded-[8px] px-3 py-1 text-sm font-medium capitalize transition-colors ${
                 mode === m ? "text-white" : "text-ink-secondary hover:text-ink"
               }`}
-              style={mode === m ? { background: "linear-gradient(135deg, #AF46FD, #DA3BC2, #F4349D)" } : {}}
+              style={mode === m ? { background: "#1E40AF" } : {}}
             >
               {m === "expanding" ? "Expanding Window" : "Sliding Window"}
             </button>

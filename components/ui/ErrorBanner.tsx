@@ -113,7 +113,7 @@ export function ErrorBanner({ message, code, onRetry, onRetryShorter }: ErrorBan
             <a
               href={loginHref}
               className="rounded-lg px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
-              style={{ background: "linear-gradient(135deg, #AF46FD, #DA3BC2, #F4349D)" }}
+              style={{ background: "#1E40AF" }}
             >
               Log in again
             </a>
@@ -123,7 +123,7 @@ export function ErrorBanner({ message, code, onRetry, onRetryShorter }: ErrorBan
                 <button
                   onClick={onRetryShorter}
                   className="rounded-lg px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
-                  style={{ background: "linear-gradient(135deg, #AF46FD, #DA3BC2, #F4349D)" }}
+                  style={{ background: "#1E40AF" }}
                 >
                   Retry with 1 month
                 </button>

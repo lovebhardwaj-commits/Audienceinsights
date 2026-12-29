@@ -283,7 +283,7 @@ export function DateRangePicker({ value, onChange }: DateRangePickerProps) {
           }`}
           style={value || menuOpen
             ? { background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)" }
-            : { background: "linear-gradient(135deg, #AF46FD, #DA3BC2, #F4349D)", border: "1px solid transparent" }
+            : { background: "#1E40AF", border: "1px solid transparent" }
           }
         >
           <CalendarIcon className={value || menuOpen ? "text-brand-500" : "text-white/80"} />

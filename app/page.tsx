@@ -37,7 +37,7 @@ export default async function Home({
               style={{ background: "rgba(255, 255, 255, 0.04)", border: "1px solid rgba(255, 255, 255, 0.06)" }}
             >
               <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold"
-                style={{ background: "rgba(175, 70, 253, 0.12)", color: "#AF46FD" }}
+                style={{ background: "rgba(30, 64, 175, 0.12)", color: "#3b82f6" }}
               >1</div>
               <div className="text-sm text-ink-secondary">Connect your Meta ad account securely via Facebook login</div>
             </div>
@@ -45,7 +45,7 @@ export default async function Home({
               style={{ background: "rgba(255, 255, 255, 0.04)", border: "1px solid rgba(255, 255, 255, 0.06)" }}
             >
               <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold"
-                style={{ background: "rgba(175, 70, 253, 0.12)", color: "#AF46FD" }}
+                style={{ background: "rgba(30, 64, 175, 0.12)", color: "#3b82f6" }}
               >2</div>
               <div className="text-sm text-ink-secondary">Get 7 reach and audience intelligence reports instantly</div>
             </div>
@@ -53,7 +53,7 @@ export default async function Home({
               style={{ background: "rgba(255, 255, 255, 0.04)", border: "1px solid rgba(255, 255, 255, 0.06)" }}
             >
               <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold"
-                style={{ background: "rgba(175, 70, 253, 0.12)", color: "#AF46FD" }}
+                style={{ background: "rgba(30, 64, 175, 0.12)", color: "#3b82f6" }}
               >3</div>
               <div className="text-sm text-ink-secondary">Spot overlap, creative fatigue, and wasted spend before they hurt</div>
             </div>

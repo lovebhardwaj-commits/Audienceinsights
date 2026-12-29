@@ -59,7 +59,7 @@ interface SidebarProps {
 
 export function Sidebar({ collapsed, onToggle }: SidebarProps) {
   const pathname = usePathname();
-  const w = collapsed ? "w-[100px]" : "w-[220px]";
+  const w = collapsed ? "w-[88px]" : "w-[210px]";
   const [forceOpenLabel, setForceOpenLabel] = useState<string | null>(null);
 
   const handleCollapsedParentClick = useCallback(
@@ -76,7 +76,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
 
   return (
     <aside
-      className={`sticky top-[60px] hidden h-[calc(100vh-60px)] shrink-0 self-start flex-col overflow-hidden transition-all duration-200 md:flex ${w}`}
+      className={`sticky top-[52px] hidden h-[calc(100vh-52px)] shrink-0 self-start flex-col overflow-hidden transition-all duration-200 md:flex ${w}`}
       style={{ background: "var(--sidebar-bg)" }}
     >
       <nav className="flex flex-1 flex-col overflow-y-auto px-2 py-3 gap-0.5">
@@ -126,7 +126,7 @@ function CollapsedItem({
           className={`flex h-[40px] w-[40px] items-center justify-center rounded-lg transition-colors ${
             active ? "" : "text-ink-tertiary group-hover:text-ink-secondary"
           }`}
-          style={active ? { background: "rgba(255, 255, 255, 0.067)", color: "#fff" } : {}}
+          style={active ? { background: "var(--accent-tint)", color: "var(--ink)" } : {}}
         >
           <item.icon className="h-[20px] w-[20px]" />
         </div>
@@ -146,7 +146,7 @@ function CollapsedItem({
         className={`flex h-[40px] w-[40px] items-center justify-center rounded-lg transition-colors ${
           active ? "" : "text-ink-tertiary group-hover:text-ink-secondary"
         }`}
-        style={active ? { background: "rgba(255, 255, 255, 0.067)", color: "#fff" } : {}}
+        style={active ? { background: "var(--accent-tint)", color: "var(--ink)" } : {}}
       >
         <item.icon className="h-[20px] w-[20px]" />
       </div>
@@ -185,8 +185,8 @@ function ExpandedItem({
           active ? "text-ink" : "text-ink-secondary hover:text-ink"
         }`}
         style={{
-          padding: "14px",
-          ...(active ? { background: "rgba(255,255,255,0.067)" } : {}),
+          padding: "12px",
+          ...(active ? { background: "var(--accent-tint)" } : {}),
         }}
       >
         <item.icon className={`h-[20px] w-[20px] shrink-0 ${active ? "text-ink" : "text-ink-tertiary group-hover:text-ink-secondary"}`} />
@@ -205,8 +205,8 @@ function ExpandedItem({
           active ? "text-ink" : "text-ink-secondary hover:text-ink"
         }`}
         style={{
-          padding: "14px",
-          ...(active && !open ? { background: "rgba(255,255,255,0.067)" } : {}),
+          padding: "12px",
+          ...(active && !open ? { background: "var(--accent-tint)" } : {}),
         }}
       >
         <item.icon className={`h-[20px] w-[20px] shrink-0 ${active ? "text-ink" : "text-ink-tertiary"}`} />
@@ -236,13 +236,13 @@ function ExpandedItem({
                 {!isLast && (
                   <div
                     className="absolute left-0"
-                    style={{ width: "1px", top: 0, bottom: 0, background: "rgba(255,255,255,0.12)" }}
+                    style={{ width: "1px", top: 0, bottom: 0, background: "var(--border-hairline)" }}
                   />
                 )}
                 {isLast && (
                   <div
                     className="absolute left-0 top-0"
-                    style={{ width: "1px", height: "50%", background: "rgba(255,255,255,0.12)" }}
+                    style={{ width: "1px", height: "50%", background: "var(--border-hairline)" }}
                   />
                 )}
                 <div
@@ -252,8 +252,8 @@ function ExpandedItem({
                     top: "calc(50% - 10px)",
                     width: "14px",
                     height: "10px",
-                    borderLeft: "1px solid rgba(255,255,255,0.12)",
-                    borderBottom: "1px solid rgba(255,255,255,0.12)",
+                    borderLeft: "1px solid var(--border-hairline)",
+                    borderBottom: "1px solid var(--border-hairline)",
                     borderBottomLeftRadius: "10px",
                     borderRight: "none",
                     borderTop: "none",
@@ -267,7 +267,7 @@ function ExpandedItem({
                   style={{
                     padding: "7px 10px",
                     fontSize: "12px",
-                    ...(childActive ? { background: "rgba(255,255,255,0.16)" } : {}),
+                    ...(childActive ? { background: "var(--accent-tint)" } : {}),
                   }}
                 >
                   <span className="truncate">{child.label}</span>

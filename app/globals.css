@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-/* Attribute-based dark mode: `dark:` utilities activate when data-theme="dark"
-   is stamped on <html> (see app/layout.tsx's inline theme-init script), not the
-   OS's prefers-color-scheme — so the in-app toggle always wins. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
@@ -11,23 +8,20 @@
   --font-sans: var(--font-plus-jakarta-sans);
   --font-mono: var(--font-geist-mono);
 
-  /* Brand accent (purple) — from Shiprocket Studio design system.
-     50/100 are soft washes (chip/hover/icon bgs) that need dark equivalents,
-     so those route through mode-aware custom properties. */
+  /* Brand accent — professional analytics blue. */
   --color-brand-50: var(--brand-50);
   --color-brand-100: var(--brand-100);
-  --color-brand-300: #c98dfe;
-  --color-brand-400: #bf6dfe;
-  --color-brand-500: #b55afd;
-  --color-brand-600: #AF46FD;
-  --color-brand-700: #9b33e8;
-  --color-brand-900: #4a1b7a;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #1E40AF;
+  --color-brand-700: #1e3a8a;
+  --color-brand-900: #172554;
 
   /* Accent tint — the soft wash behind a selected nav item / chip. */
   --color-accent-tint: var(--accent-tint);
 
-  /* Surface + ink scale — exposed as Tailwind colors so components use
-     bg-surface-*, border-hairline, text-ink-*. */
+  /* Surface + ink scale. */
   --color-surface-app: var(--surface-app);
   --color-surface-card: var(--surface-card);
   --color-hairline: var(--border-hairline);
@@ -51,81 +45,78 @@
 }
 
 :root {
-  --surface-app: #f6f6fa;
+  --surface-app: #F8FAFC;
   --surface-card: #ffffff;
-  --border-hairline: #ececf2;
-  --ink: #140f29;
-  --ink-secondary: #707080;
-  --ink-tertiary: #9b9fb8;
-  --accent-tint: #ece7ff;
-  --brand-50: #f9f5ff;
-  --brand-100: #f0e5ff;
-  --sev-good-bg: #f0faf0;
-  --sev-warning-bg: #fdf6e3;
-  --sev-serious-bg: #fdf0ea;
-  --sev-critical-bg: #fbebeb;
+  --border-hairline: #DBEAFE;
+  --ink: #1E3A8A;
+  --ink-secondary: #475569;
+  --ink-tertiary: #94a3b8;
+  --accent-tint: #dbeafe;
+  --brand-50: #eff6ff;
+  --brand-100: #dbeafe;
+  --sev-good-bg: #f0fdf4;
+  --sev-warning-bg: #fefce8;
+  --sev-serious-bg: #fff7ed;
+  --sev-critical-bg: #fef2f2;
 
   --background: var(--surface-app);
   --foreground: var(--ink);
 
   /* Chart chrome */
-  --chart-surface: #fcfcfb;
-  --chart-gridline: #e1e0d9;
-  --chart-axis: #c3c2b7;
-  --chart-ink: #0b0b0b;
-  --chart-ink-secondary: #52514e;
-  --chart-ink-muted: #898781;
+  --chart-surface: #f8fafc;
+  --chart-gridline: #e2e8f0;
+  --chart-axis: #cbd5e1;
+  --chart-ink: #0f172a;
+  --chart-ink-secondary: #475569;
+  --chart-ink-muted: #94a3b8;
 
   /* Sidebar */
   --sidebar-bg: #ffffff;
   --sidebar-border: var(--border-hairline);
 
-  /* Opaque card bg for DataTable sticky columns (same as surface-card in light) */
+  /* Opaque card bg for DataTable sticky columns */
   --surface-card-solid: #ffffff;
-  --surface-card-zebra: #f8f8fc;
+  --surface-card-zebra: #f8fafc;
 }
 
-/* ── Dark theme — Shiprocket Studio design system ──────────────────────────── */
+/* ── Dark theme ──────────────────────────────────────────────────────────────── */
 :root[data-theme="dark"] {
   --surface-app: #0B0B14;
   --surface-card: rgba(255, 255, 255, 0.04);
   --border-hairline: rgba(255, 255, 255, 0.08);
-  --ink: #fff;
+  --ink: #f1f5f9;
   --ink-secondary: rgba(255, 255, 255, 0.55);
   --ink-tertiary: rgba(255, 255, 255, 0.28);
-  --accent-tint: rgba(175, 70, 253, 0.12);
-  --brand-50: rgba(175, 70, 253, 0.06);
-  --brand-100: rgba(175, 70, 253, 0.12);
+  --accent-tint: rgba(30, 64, 175, 0.15);
+  --brand-50: rgba(59, 130, 246, 0.06);
+  --brand-100: rgba(59, 130, 246, 0.12);
   --sev-good-bg: rgba(34, 197, 94, 0.07);
   --sev-warning-bg: rgba(245, 158, 11, 0.1);
   --sev-serious-bg: rgba(236, 131, 90, 0.08);
   --sev-critical-bg: rgba(239, 68, 68, 0.08);
 
-  /* Sidebar — lighter than content, matching reference (#1B1A2B) */
-  --sidebar-bg: #1B1A2B;
+  /* Sidebar */
+  --sidebar-bg: #0f1021;
   --sidebar-border: rgba(255, 255, 255, 0.06);
 
-  /* Opaque composites for DataTable sticky columns (rgba on #0B0B14) */
+  /* Opaque composites for DataTable sticky columns */
   --surface-card-solid: #15151e;
   --surface-card-zebra: #1c1c26;
 
-  /* Chart chrome — lighter gridlines, white ink for dark bg */
+  /* Chart chrome */
   --chart-surface: #15151e;
   --chart-gridline: rgba(255, 255, 255, 0.06);
   --chart-axis: rgba(255, 255, 255, 0.12);
-  --chart-ink: #ffffff;
+  --chart-ink: #f1f5f9;
   --chart-ink-secondary: rgba(255, 255, 255, 0.55);
   --chart-ink-muted: rgba(255, 255, 255, 0.35);
 
-  /* Elevated card/hover — design system --card2 */
+  /* Elevated card/hover */
   --surface-card-elevated: rgba(255, 255, 255, 0.07);
-  /* Hover border — design system --border2 */
   --border-hover: rgba(255, 255, 255, 0.14);
 }
 
-/* Tailwind palette overrides for dark mode — re-themes every existing
-   bg-slate-50, text-blue-800, etc. across the app without editing components.
-   Values preserve each shade's ROLE, not its literal lightness. */
+/* Tailwind palette overrides for dark mode */
 :root[data-theme="dark"] {
   --color-slate-50: #15151e;
   --color-slate-100: #1c1c26;
@@ -136,16 +127,16 @@
   --color-slate-600: rgba(255, 255, 255, 0.55);
   --color-slate-700: rgba(255, 255, 255, 0.70);
   --color-slate-800: rgba(255, 255, 255, 0.85);
-  --color-slate-900: #ffffff;
+  --color-slate-900: #f1f5f9;
 
-  --color-blue-50: rgba(96, 165, 250, 0.07);
-  --color-blue-100: rgba(96, 165, 250, 0.12);
+  --color-blue-50: rgba(59, 130, 246, 0.07);
+  --color-blue-100: rgba(59, 130, 246, 0.12);
   --color-blue-400: #60A5FA;
-  --color-blue-500: #60A5FA;
-  --color-blue-600: #7bb5fb;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #60a5fa;
   --color-blue-700: #93c5fd;
-  --color-blue-800: #bfd3ff;
-  --color-blue-900: #dce7ff;
+  --color-blue-800: #bfdbfe;
+  --color-blue-900: #dbeafe;
 
   --color-red-50: rgba(239, 68, 68, 0.08);
   --color-red-100: rgba(239, 68, 68, 0.15);
@@ -174,8 +165,8 @@
 
   --color-emerald-400: #4ade80;
 
-  --color-violet-50: rgba(175, 70, 253, 0.06);
-  --color-violet-600: #AF46FD;
+  --color-violet-50: rgba(59, 130, 246, 0.06);
+  --color-violet-600: #3b82f6;
 }
 
 body {
@@ -197,7 +188,7 @@ table, .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Scrollbars — thin 3-4px, subtle */
+/* Scrollbars */
 *::-webkit-scrollbar {
   height: 4px;
   width: 4px;

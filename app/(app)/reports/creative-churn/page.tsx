@@ -569,7 +569,7 @@ export default function CreativeChurnPage() {
                             }}
                           >
                             <div style={{ width: 3, height: 16, borderRadius: 2, background: s.dot, flexShrink: 0 }} />
-                            {isSelected && <div style={{ width: 3, height: 16, borderRadius: 2, background: "#AF46FD", flexShrink: 0 }} />}
+                            {isSelected && <div style={{ width: 3, height: 16, borderRadius: 2, background: "#1E40AF", flexShrink: 0 }} />}
                             <span
                               style={{
                                 fontSize: 11,

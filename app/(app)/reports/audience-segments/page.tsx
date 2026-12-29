@@ -266,7 +266,7 @@ export default function AudienceSegmentsPage() {
             className={`rounded-[8px] px-3 py-1 text-sm font-medium transition-colors ${
               viewLevel === l.key ? "text-white" : "text-ink-secondary hover:text-ink"
             }`}
-            style={viewLevel === l.key ? { background: "linear-gradient(135deg, #AF46FD, #DA3BC2, #F4349D)" } : {}}
+            style={viewLevel === l.key ? { background: "#1E40AF" } : {}}
           >
             {l.label}
           </button>
@@ -335,8 +335,8 @@ export default function AudienceSegmentsPage() {
           help={GLOSSARY.cpp}
           loading={isInitialLoad}
           icon={<TrendUpIcon />}
-          iconColor="bg-violet-50 text-violet-600"
-          accentColor="border-l-violet-500"
+          iconColor="bg-blue-50 text-blue-600"
+          accentColor="border-l-blue-500"
         />
         <SummaryCard
           label="New Audience"

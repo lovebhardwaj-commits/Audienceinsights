@@ -1,35 +1,35 @@
 export const CHART_INK = {
-  primary: "var(--chart-ink, #0b0b0b)",
-  secondary: "var(--chart-ink-secondary, #52514e)",
-  muted: "var(--chart-ink-muted, #898781)",
+  primary: "var(--chart-ink, #0f172a)",
+  secondary: "var(--chart-ink-secondary, #475569)",
+  muted: "var(--chart-ink-muted, #94a3b8)",
 } as const;
 
 export const CHART_CHROME = {
-  surface: "var(--chart-surface, #fcfcfb)",
-  gridline: "var(--chart-gridline, #e1e0d9)",
-  axis: "var(--chart-axis, #c3c2b7)",
+  surface: "var(--chart-surface, #f8fafc)",
+  gridline: "var(--chart-gridline, #e2e8f0)",
+  axis: "var(--chart-axis, #cbd5e1)",
 } as const;
 
 /** Fixed-order categorical palette — assign by position, never cycle past index 7. */
 export const CATEGORICAL_PALETTE = [
-  "#2a78d6", // 1 blue
-  "#1baf7a", // 2 aqua
-  "#eda100", // 3 yellow
-  "#008300", // 4 green
-  "#4a3aa7", // 5 violet
-  "#e34948", // 6 red
-  "#e87ba4", // 7 magenta
-  "#eb6834", // 8 orange
+  "#1E40AF", // 1 deep blue (primary)
+  "#0891b2", // 2 cyan
+  "#D97706", // 3 amber (accent)
+  "#059669", // 4 emerald
+  "#7c3aed", // 5 violet
+  "#dc2626", // 6 red
+  "#db2777", // 7 pink
+  "#ea580c", // 8 orange
 ] as const;
 
 /** For an unavoidable catch-all bucket ("Other", "Unknown") — never a hue slot. */
 export const CHART_OTHER_COLOR = CHART_INK.muted;
 
 export const STATUS_COLORS = {
-  good: "#0ca30c",
-  warning: "#fab219",
+  good: "#22c55e",
+  warning: "#f59e0b",
   serious: "#ec835a",
-  critical: "#d03b3b",
+  critical: "#ef4444",
 } as const;
 
 export interface FoldedSeries<T> {
@@ -40,11 +40,6 @@ export interface FoldedSeries<T> {
   source: T[];
 }
 
-/**
- * Caps a dynamically-sized series list (e.g. weekly cohorts) at `maxDistinct` distinct
- * categorical colors by keeping the top entries by `getValue` and merging the rest into
- * a single "Other" bucket — a 9th generated hue would be indistinguishable under CVD.
- */
 export function foldTopNPlusOther<T>(
   items: T[],
   maxDistinct: number,
@@ -77,33 +72,26 @@ export function foldTopNPlusOther<T>(
   return folded;
 }
 
-/** Semantic reach-composition colors — use these instead of ad-hoc hex values. */
+/** Semantic reach-composition colors. */
 export const REACH_COLORS = {
-  /** Net new / genuinely new audience — strong blue */
-  new: "#2a78d6",
-  /** Previously reached / repeat exposure — amber encodes "costly/wasteful" */
-  existing: "#d97706",
-  /** Engaged audience segment */
+  new: "#1E40AF",
+  existing: "#D97706",
   engaged: "#7c3aed",
 } as const;
 
 /** Overlap chart colors */
 export const OVERLAP_COLORS = {
-  unique: "#2563EB",
-  shared: "#EA580C",
+  unique: "#1E40AF",
+  shared: "#D97706",
 } as const;
 
-/** Neutral spend bar color — slate, not blue, so it doesn't collide with reach */
+/** Neutral spend bar color */
 export const SPEND_COLOR = "#94a3b8";
 
-/** Attribution window colors — semantically distinct (not three shades of blue) */
+/** Attribution window colors */
 export const CONVERSION_COLORS = {
-  /** Same-day conversion — strong blue (fast, reliable) */
-  sameDay: "#1d4ed8",
-  /** Day 2–7 — teal/cyan (consideration phase) */
+  sameDay: "#1E40AF",
   week: "#0891b2",
-  /** Day 8–28 — amber (late intent, slow decision) */
-  month: "#d97706",
-  /** Uplift ratio overlay line — warm amber, contrasts well against blue/teal bars */
+  month: "#D97706",
   upliftLine: "#f59e0b",
 } as const;

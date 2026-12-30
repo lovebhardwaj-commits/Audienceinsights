@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface TopBarProps {
   onToggleSidebar?: () => void;
@@ -42,6 +43,7 @@ export function TopBar({ onToggleSidebar }: TopBarProps) {
           </Link>
         </div>
         <div className="flex items-center gap-2.5">
+          <ThemeToggle />
           <button
             onClick={handleLogout}
             className="flex cursor-pointer items-center gap-2 rounded-lg bg-brand-600 px-4 py-1.5 text-[13px] font-semibold text-white transition-colors hover:bg-brand-700"

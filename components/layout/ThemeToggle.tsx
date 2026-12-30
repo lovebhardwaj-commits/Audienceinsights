@@ -28,11 +28,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-secondary transition-colors hover:text-ink"
-      style={{
-        background: "rgba(255, 255, 255, 0.04)",
-        border: "1px solid rgba(255, 255, 255, 0.08)",
-      }}
+      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-hairline bg-surface-card text-ink-secondary transition-colors hover:text-ink"
     >
       {isDark ? <SunIcon /> : <MoonIcon />}
     </button>

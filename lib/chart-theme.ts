@@ -10,16 +10,16 @@ export const CHART_CHROME = {
   axis: "var(--chart-axis, #cbd5e1)",
 } as const;
 
-/** Fixed-order categorical palette — assign by position, never cycle past index 7. */
+/** Fixed-order categorical palette — vibrant, high-contrast data viz colors. */
 export const CATEGORICAL_PALETTE = [
-  "#1E40AF", // 1 deep blue (primary)
-  "#0891b2", // 2 cyan
-  "#D97706", // 3 amber (accent)
-  "#059669", // 4 emerald
-  "#7c3aed", // 5 violet
-  "#dc2626", // 6 red
-  "#db2777", // 7 pink
-  "#ea580c", // 8 orange
+  "#2563EB", // 1 vivid blue
+  "#10B981", // 2 emerald green
+  "#F59E0B", // 3 amber
+  "#8B5CF6", // 4 violet
+  "#EF4444", // 5 red
+  "#06B6D4", // 6 cyan
+  "#EC4899", // 7 pink
+  "#F97316", // 8 orange
 ] as const;
 
 /** For an unavoidable catch-all bucket ("Other", "Unknown") — never a hue slot. */
@@ -74,15 +74,15 @@ export function foldTopNPlusOther<T>(
 
 /** Semantic reach-composition colors. */
 export const REACH_COLORS = {
-  new: "#1E40AF",
-  existing: "#D97706",
-  engaged: "#7c3aed",
+  new: "#2563EB",
+  existing: "#F59E0B",
+  engaged: "#8B5CF6",
 } as const;
 
 /** Overlap chart colors */
 export const OVERLAP_COLORS = {
-  unique: "#1E40AF",
-  shared: "#D97706",
+  unique: "#2563EB",
+  shared: "#F97316",
 } as const;
 
 /** Neutral spend bar color */
@@ -90,8 +90,8 @@ export const SPEND_COLOR = "#94a3b8";
 
 /** Attribution window colors */
 export const CONVERSION_COLORS = {
-  sameDay: "#1E40AF",
-  week: "#0891b2",
-  month: "#D97706",
-  upliftLine: "#f59e0b",
+  sameDay: "#2563EB",
+  week: "#06B6D4",
+  month: "#F59E0B",
+  upliftLine: "#EF4444",
 } as const;

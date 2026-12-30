@@ -20,7 +20,7 @@ import { freqSeverity } from "@/lib/severity";
 import type { FrequencyReport, FrequencyLevel } from "@/lib/reports/frequency";
 
 const FREQ_COLORS = [
-  "#dbeafe", "#93c5fd", "#60a5fa", "#f59e0b", "#ef4444", "#7f1d1d",
+  "#bfdbfe", "#60a5fa", "#2563eb", "#f59e0b", "#ef4444", "#991b1b",
 ];
 
 function freqColor(freq: number): string {

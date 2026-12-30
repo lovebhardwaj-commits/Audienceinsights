@@ -416,7 +416,7 @@ export default function CreativeChurnPage() {
           </div>
 
           {/* ── 2. Cohort area chart ───────────────────────────────────── */}
-          <div className={`mt-6 rounded-xl border border-hairline bg-surface-card p-5 transition-opacity duration-200 ${loading && !isInitialLoad ? "opacity-50 pointer-events-none" : ""}`}>
+          <div className={`mt-6 rounded-xl border border-hairline bg-surface-card p-5 transition-opacity duration-200 ${loading && !isInitialLoad ? "opacity-50 pointer-events-none" : ""}`} style={{ boxShadow: "var(--card-shadow, none)" }}>
             <h2 className="text-base font-bold text-slate-800">Spend by Creative Cohort</h2>
             <p className="mt-0.5 text-xs text-slate-400">Each color represents spend from creatives first created in that month</p>
             {isInitialLoad ? (
@@ -456,7 +456,7 @@ export default function CreativeChurnPage() {
 
           {/* ── 3. Heatmap ──────────────────────────────────────────── */}
           {!isInitialLoad && report && sortedAds.length > 0 && (
-                <div ref={heatmapRef} className="mt-6 rounded-xl border border-hairline bg-surface-card p-5">
+                <div ref={heatmapRef} className="mt-6 rounded-xl border border-hairline bg-surface-card p-5" style={{ boxShadow: "var(--card-shadow, none)" }}>
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <h3 className="text-sm font-bold text-slate-800">Spend by Creative Over Time</h3>

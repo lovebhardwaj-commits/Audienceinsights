@@ -159,7 +159,7 @@ export default function FrequencyPage() {
             </div>
 
             {/* Heatmap chart — the hero */}
-            <div className="mt-5 rounded-xl border border-hairline bg-surface-card p-5">
+            <div className="mt-5 rounded-xl border border-hairline bg-surface-card p-5" style={{ boxShadow: "var(--card-shadow, none)" }}>
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-sm font-semibold text-ink">Frequency by {entityLabel.toLowerCase()} × week</h2>

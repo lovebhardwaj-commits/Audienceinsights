@@ -128,7 +128,7 @@ export default function ConversionWindowsPage() {
             </div>
 
             {/* Chart — the hero */}
-            <div className="mt-5 rounded-xl border border-hairline bg-surface-card p-5">
+            <div className="mt-5 rounded-xl border border-hairline bg-surface-card p-5" style={{ boxShadow: "var(--card-shadow, none)" }}>
               <h2 className="text-sm font-semibold text-ink">Purchases by attribution window</h2>
               <p className="mt-0.5 mb-3 text-xs text-ink-tertiary">Weekly purchase counts across each window, with uplift ratio (28DC vs 1DC) overlaid.</p>
               {isInitialLoad ? (

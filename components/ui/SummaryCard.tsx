@@ -80,9 +80,10 @@ export function SummaryCard({
 
   return (
     <div
-      className={`flex flex-col rounded-[10px] border border-hairline bg-surface-card p-5 ${
+      className={`flex flex-col rounded-xl border border-hairline bg-surface-card p-5 ${
         severity ? SEVERITY_BORDER[severity] : ""
       }`}
+      style={{ boxShadow: "var(--card-shadow, none)" }}
     >
       <div className="flex items-start justify-between gap-2">
         {/* D14 — reserve two lines so a wrapping label never overlaps during refetch-dim. */}

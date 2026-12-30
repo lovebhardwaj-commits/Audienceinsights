@@ -275,7 +275,7 @@ export default function AudienceSegmentsPage() {
           <div className={`transition-opacity duration-200 ${loading && !isInitialLoad ? "opacity-50 pointer-events-none" : ""}`}>
             <ReportSummary insights={entityInsights} loading={isInitialLoad} />
             {(isInitialLoad || entityChartData.length > 0) && (
-              <div className="mt-6 rounded-xl border border-hairline bg-surface-card p-5">
+              <div className="mt-6 rounded-xl border border-hairline bg-surface-card p-5" style={{ boxShadow: "var(--card-shadow, none)" }}>
                 <h2 className="text-sm font-semibold text-slate-800">Audience segment composition by {entityLabel.toLowerCase()}</h2>
                 <p className="mb-4 mt-0.5 text-xs text-slate-400">Each bar = 100% of that {entityLabel.toLowerCase()}&apos;s reach. Sorted by new % descending.</p>
                 {isInitialLoad ? <ChartSkeleton /> : (
@@ -322,7 +322,7 @@ export default function AudienceSegmentsPage() {
         <ReportSummary insights={insights} loading={isInitialLoad} />
       </div>
 
-      <div className={`mt-6 rounded-xl border border-hairline bg-surface-card p-5 transition-opacity duration-200 ${loading && !isInitialLoad ? "opacity-50 pointer-events-none" : ""}`}>
+      <div className={`mt-6 rounded-xl border border-hairline bg-surface-card p-5 transition-opacity duration-200 ${loading && !isInitialLoad ? "opacity-50 pointer-events-none" : ""}`} style={{ boxShadow: "var(--card-shadow, none)" }}>
         <h2 className="text-sm font-semibold text-slate-800">Spend distribution by audience segment</h2>
         <p className="mb-4 mt-0.5 text-xs text-slate-400">Weekly share of budget going to new vs. engaged vs. existing audiences.</p>
         {isInitialLoad ? (
@@ -347,7 +347,7 @@ export default function AudienceSegmentsPage() {
         )}
       </div>
 
-      <div className={`mt-6 rounded-xl border border-hairline bg-surface-card p-5 transition-opacity duration-200 ${loading && !isInitialLoad ? "opacity-50 pointer-events-none" : ""}`}>
+      <div className={`mt-6 rounded-xl border border-hairline bg-surface-card p-5 transition-opacity duration-200 ${loading && !isInitialLoad ? "opacity-50 pointer-events-none" : ""}`} style={{ boxShadow: "var(--card-shadow, none)" }}>
         <h2 className="text-sm font-semibold text-slate-800">CPMR trend by segment</h2>
         <p className="mb-4 mt-0.5 text-xs text-slate-400">Cost per 1,000 people reached, week over week — a rising New line means prospecting is getting more expensive.</p>
         {isInitialLoad ? (
@@ -369,7 +369,7 @@ export default function AudienceSegmentsPage() {
         )}
       </div>
 
-      <div className={`mt-6 rounded-xl border border-hairline bg-surface-card p-5 transition-opacity duration-200 ${loading && !isInitialLoad ? "opacity-50 pointer-events-none" : ""}`}>
+      <div className={`mt-6 rounded-xl border border-hairline bg-surface-card p-5 transition-opacity duration-200 ${loading && !isInitialLoad ? "opacity-50 pointer-events-none" : ""}`} style={{ boxShadow: "var(--card-shadow, none)" }}>
         <h2 className="text-sm font-semibold text-slate-800">ROAS trend by segment</h2>
         <p className="mb-4 mt-0.5 text-xs text-slate-400">Return on ad spend per segment, week over week — higher means more revenue per rupee spent.</p>
         {isInitialLoad ? (

@@ -117,7 +117,7 @@ function GroupCard({ title, group, loading, accent }: {
 function IncrementalReachCard({ report, loading }: { report: PartnershipReport | undefined; loading: boolean }) {
   if (loading || !report) {
     return (
-      <div className="mt-6 rounded-xl border border-hairline bg-surface-card p-5">
+      <div className="mt-6 rounded-xl border border-hairline bg-surface-card p-5" style={{ boxShadow: "var(--card-shadow, none)" }}>
         <Skeleton className="h-4 w-48" />
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Skeleton className="h-32 w-full" />
@@ -134,7 +134,7 @@ function IncrementalReachCard({ report, loading }: { report: PartnershipReport |
   ];
 
   return (
-    <div className="mt-6 rounded-xl border border-hairline bg-surface-card p-5">
+    <div className="mt-6 rounded-xl border border-hairline bg-surface-card p-5" style={{ boxShadow: "var(--card-shadow, none)" }}>
       <h2 className="text-sm font-semibold text-slate-800">Incremental Reach Comparison</h2>
       <p className="mt-1 text-[13px] text-slate-500">
         Total Account Reach: <span className="font-bold text-slate-900">{formatCompactNumber(report.totalAccountReach)}</span>
@@ -502,7 +502,7 @@ export default function PartnershipAdsPage() {
 
           {/* Section 3 — Audience composition */}
           {!noPartnershipAds && (
-            <div className="mt-6 rounded-xl border border-hairline bg-surface-card p-5">
+            <div className="mt-6 rounded-xl border border-hairline bg-surface-card p-5" style={{ boxShadow: "var(--card-shadow, none)" }}>
               <h2 className="text-sm font-semibold text-slate-800">Audience Composition</h2>
               <p className="mt-0.5 text-xs text-slate-400">How reach and purchases split across audience segments.</p>
               {isInitialLoad ? (
@@ -538,7 +538,7 @@ export default function PartnershipAdsPage() {
 
           {/* Section 4 — Weekly trend */}
           {!noPartnershipAds && (
-            <div className="mt-6 rounded-xl border border-hairline bg-surface-card p-5">
+            <div className="mt-6 rounded-xl border border-hairline bg-surface-card p-5" style={{ boxShadow: "var(--card-shadow, none)" }}>
               <h2 className="text-sm font-semibold text-slate-800">New Audience % — Weekly Trend</h2>
               <p className="mb-4 mt-0.5 text-xs text-slate-400">Partnership vs normal ads: what share of weekly reach is new people.</p>
               {isInitialLoad ? (
@@ -581,7 +581,7 @@ export default function PartnershipAdsPage() {
               </div>
 
               {patternSetupOpen && selectedAccountId && (
-                <div className="animate-fade-in mb-4 rounded-xl border border-hairline bg-surface-card p-5">
+                <div className="animate-fade-in mb-4 rounded-xl border border-hairline bg-surface-card p-5" style={{ boxShadow: "var(--card-shadow, none)" }}>
                   <CreatorPatternSetup
                     accountId={selectedAccountId}
                     sampleAdNames={(report?.partnershipAds ?? []).map((a) => a.adName)}

@@ -200,7 +200,7 @@ export default function CreativeSegmentsPage() {
             <ReportSummary insights={insights} loading={isInitialLoad} />
 
             {(isInitialLoad || chartData.length > 0) && (
-              <div className="mt-6 rounded-xl border border-hairline bg-surface-card p-5">
+              <div className="mt-6 rounded-xl border border-hairline bg-surface-card p-5" style={{ boxShadow: "var(--card-shadow, none)" }}>
                 <h2 className="text-sm font-semibold text-slate-800">
                   Audience segment composition by {entityLabel.toLowerCase()}
                 </h2>

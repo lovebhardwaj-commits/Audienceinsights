@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { rankFindings, type Finding, type FindingSeverity } from "@/lib/findings";
+import { formatCurrencyCompact } from "@/lib/format";
 
 const SEV_STYLES: Record<FindingSeverity, { banner: string; icon: string; badge: string; badgeLabel: string }> = {
   critical: {
@@ -82,7 +83,7 @@ export function FindingsStrip({ findings, loading = false }: FindingsStripProps)
                 {s.badgeLabel}
               </span>
               {hero.moneyAtStake && (
-                <span className="text-[11px] font-bold text-red-600 dark:text-red-400">{hero.moneyAtStake} at risk</span>
+                <span className="text-[11px] font-bold text-red-600 dark:text-red-400">{formatCurrencyCompact(hero.moneyAtStake)} at risk</span>
               )}
             </div>
             <p className="mt-1 text-[15px] font-semibold leading-snug text-ink">{hero.headline}</p>

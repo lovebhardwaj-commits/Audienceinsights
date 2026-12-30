@@ -1,4 +1,4 @@
-import { formatCompactNumber, formatCurrency, formatNumber, formatPercent } from "./format";
+import { formatCompactNumber, formatCurrency, formatCurrencyCompact, formatNumber, formatPercent } from "./format";
 import type { AudienceSegmentsReport } from "./reports/audience-segments";
 import type { CreativeChurnReport } from "./reports/creative-churn";
 import type { ConversionWindowsReport } from "./reports/conversion-windows";
@@ -24,7 +24,7 @@ export function audienceSegmentInsights(report: AudienceSegmentsReport): string[
       insights.push(`New audience is cheaper to reach than existing (${formatCurrency(report.totals.prospecting.cpmr)} vs ${formatCurrency(report.totals.existing.cpmr)} CPMR) — unusual, investigate targeting.`);
   }
 
-  insights.push(`Total reach: ${formatCompactNumber(report.totalReach)} people across ${formatCurrency(report.totalSpend)} spend.`);
+  insights.push(`Total reach: ${formatCompactNumber(report.totalReach)} people across ${formatCurrencyCompact(report.totalSpend)} spend.`);
   return insights;
 }
 

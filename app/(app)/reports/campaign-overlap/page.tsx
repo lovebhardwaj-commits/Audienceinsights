@@ -36,7 +36,7 @@ const LEVELS: { key: OverlapLevel; label: string }[] = [
 ];
 
 const OVERLAP_SERIES: { key: string; label: string; color: string }[] = [
-  { key: "unique", label: "Incremental", color: "#2563EB" },
+  { key: "unique", label: "Unique", color: "#2563EB" },
   { key: "overlap", label: "Overlap", color: "#EA580C" },
 ];
 

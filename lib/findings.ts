@@ -92,10 +92,10 @@ export function overlapFindings(report: CampaignOverlapReport, prefix: string | 
 export function frequencyFindings(report: FrequencyReport, prefix: string | null = null): Finding[] {
   const findings: Finding[] = [];
   for (const c of report.campaigns) {
-    let run = 0, maxRun = 0, peak = 0;
+    let run = 0, maxRun = 0, peak = 0, spikeWeeks = 0;
     for (const w of report.weeks) {
       const f = report.matrix[c.id]?.[w]?.frequency ?? 0;
-      if (f >= 5) { run++; maxRun = Math.max(maxRun, run); peak = Math.max(peak, f); }
+      if (f >= 5) { run++; maxRun = Math.max(maxRun, run); peak = Math.max(peak, f); spikeWeeks++; }
       else run = 0;
     }
     if (maxRun >= 2) {
@@ -106,6 +106,15 @@ export function frequencyFindings(report: FrequencyReport, prefix: string | null
         headline: `"${distinguishing(c.name, prefix)}" hit ${peak.toFixed(1)}× frequency for ${maxRun} straight weeks`,
         detail: "People are seeing these ads way too often. Performance drops sharply past 4×.",
         action: "Set a frequency cap of 3-4/week, or pause and launch fresh creative.",
+      });
+    } else if (spikeWeeks >= 1) {
+      findings.push({
+        severity: "warning",
+        report: "frequency",
+        entityId: c.id,
+        headline: `"${distinguishing(c.name, prefix)}" spiked to ${peak.toFixed(1)}× in ${spikeWeeks === 1 ? "1 week" : `${spikeWeeks} weeks`}`,
+        detail: "A single-week spike may be an anomaly, but watch it — overexposure kills ad performance.",
+        action: "Monitor this campaign next week. If it stays above 5×, add a frequency cap or rotate creative.",
       });
     }
   }

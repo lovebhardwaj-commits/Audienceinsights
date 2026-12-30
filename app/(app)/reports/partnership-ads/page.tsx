@@ -397,9 +397,8 @@ export default function PartnershipAdsPage() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold text-slate-900">Partnership Ads</h1>
-          <p className="mt-1 text-sm text-slate-500">Compare creator partnership ads vs normal ads on new audience reach and customer acquisition.</p>
-          <div className="mt-1"><FreshnessStamp fetchedAt={fetchedAt} /></div>
+          <h1 className="text-lg font-bold text-ink">Partnership Ads</h1>
+          <div className="mt-0.5"><FreshnessStamp fetchedAt={fetchedAt} /></div>
         </div>
         <div className="flex items-center gap-2">
           <DateRangePicker value={range} onChange={setRange} />

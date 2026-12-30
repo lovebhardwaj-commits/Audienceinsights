@@ -227,9 +227,8 @@ export default function AudienceSegmentsPage() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold text-slate-900">User Segments</h1>
-          <p className="mt-1 text-sm text-slate-500">Weekly breakdown of who you're reaching — new vs. engaged vs. existing customers.</p>
-          <div className="mt-1"><FreshnessStamp fetchedAt={fetchedAt} /></div>
+          <h1 className="text-lg font-bold text-ink">User Segments</h1>
+          <div className="mt-0.5"><FreshnessStamp fetchedAt={fetchedAt} /></div>
         </div>
         <div className="flex items-center gap-2">
           <DateRangePicker value={range} onChange={setRange} />
@@ -248,25 +247,14 @@ export default function AudienceSegmentsPage() {
         </div>
       </div>
 
-      <HowToRead
-        items={[
-          { label: "New Audience", text: "people who've never interacted with your brand — pure prospecting." },
-          { label: "Engaged", text: "people who interacted (visited your site, watched a video) but haven't bought yet." },
-          { label: "Existing Customers", text: "people already on your customer list or who have purchased." },
-          { label: "CPMR", text: "cost to reach 1,000 people in a segment. A rising New CPMR means prospecting is getting more expensive." },
-          { label: "The charts", text: "the stacked bars show where each week's budget actually went; the lines below track what reaching each segment costs over time." },
-        ]}
-      />
-
-      <div className="mt-3 flex rounded-md border border-slate-200 bg-surface-card p-0.5 w-fit">
+      <div className="mt-3 flex rounded-md border border-hairline bg-surface-app p-0.5 w-fit">
         {VIEW_LEVELS.map((l) => (
           <button
             key={l.key}
             onClick={() => setViewLevel(l.key)}
-            className={`rounded-[8px] px-3 py-1 text-sm font-medium transition-colors ${
-              viewLevel === l.key ? "text-white" : "text-ink-secondary hover:text-ink"
+            className={`rounded-[6px] px-2.5 py-1 text-xs font-medium transition-colors ${
+              viewLevel === l.key ? "bg-brand-600 text-white" : "text-ink-secondary hover:text-ink"
             }`}
-            style={viewLevel === l.key ? { background: "#1E40AF" } : {}}
           >
             {l.label}
           </button>
@@ -300,7 +288,7 @@ export default function AudienceSegmentsPage() {
               </div>
             )}
             <div className="mt-6">
-              <DataTable columns={entityColumns} rows={entities} loading={isInitialLoad} filename={`${viewLevel}-segments`} defaultSortKey="prospectingReachPct" defaultSortDir="desc" />
+              <DataTable columns={entityColumns} rows={entities} loading={isInitialLoad} filename={`${viewLevel}-segments`} defaultSortKey="prospectingReachPct" defaultSortDir="desc" collapsed />
             </div>
           </div>
         </div>
@@ -308,45 +296,25 @@ export default function AudienceSegmentsPage() {
 
       {range && !isEntityView && (
       <div className="animate-fade-in">
-      <div className={`mt-4 grid grid-cols-2 gap-3 transition-opacity duration-200 sm:grid-cols-4 ${loading && !isInitialLoad ? "opacity-50 pointer-events-none" : ""}`}>
-        <SummaryCard
-          label="Total Reach"
-          value={report ? formatCompactNumber(report.totalReach) : "—"}
-          title={report ? formatNumber(report.totalReach) : undefined}
-          help={GLOSSARY.reach}
-          loading={isInitialLoad}
-          icon={<ReachIcon />}
-          iconColor="bg-blue-50 text-blue-600"
-          accentColor="border-l-blue-500"
-        />
-        <SummaryCard
-          label="Total Spend"
-          value={report ? formatCurrencyCompact(report.totalSpend) : "—"}
-          title={report ? formatCurrency(report.totalSpend) : undefined}
-          loading={isInitialLoad}
-          icon={<SpendIcon />}
-          iconColor="bg-emerald-50 text-emerald-600"
-          accentColor="border-l-emerald-500"
-        />
-        <SummaryCard
-          label="Total Purchases"
-          value={report ? formatNumber(report.totalPurchases) : "—"}
-          sublabel="all segments"
-          help={GLOSSARY.cpp}
-          loading={isInitialLoad}
-          icon={<TrendUpIcon />}
-          iconColor="bg-blue-50 text-blue-600"
-          accentColor="border-l-blue-500"
-        />
+      <div className={`mt-4 grid grid-cols-2 gap-3 transition-opacity duration-200 ${loading && !isInitialLoad ? "opacity-50 pointer-events-none" : ""}`}>
         <SummaryCard
           label="New Audience"
           value={report ? formatPercent(report.totals.prospecting.reachPct) : "—"}
-          sublabel="of total reach"
+          sublabel="of total reach is new people"
           help={GLOSSARY.prospecting}
           loading={isInitialLoad}
           icon={<PercentIcon />}
           iconColor="bg-blue-50 text-blue-600"
           accentColor="border-l-blue-500"
+        />
+        <SummaryCard
+          label="Spend on New"
+          value={report ? formatCurrencyCompact(report.totals.prospecting.spend) : "—"}
+          sublabel={report ? `${formatPercent(report.totals.prospecting.spendPct)} of total budget` : ""}
+          loading={isInitialLoad}
+          icon={<SpendIcon />}
+          iconColor="bg-emerald-50 text-emerald-600"
+          accentColor="border-l-emerald-500"
         />
       </div>
 
@@ -424,7 +392,7 @@ export default function AudienceSegmentsPage() {
       </div>
 
       <div className="mt-6">
-        <DataTable columns={columns} rows={tableRows} loading={isInitialLoad} filename="audience-segments" defaultSortKey="week" defaultSortDir="asc" />
+        <DataTable columns={columns} rows={tableRows} loading={isInitialLoad} filename="audience-segments" defaultSortKey="week" defaultSortDir="asc" collapsed />
       </div>
       </div>
       )}

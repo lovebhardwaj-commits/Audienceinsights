@@ -37,7 +37,7 @@ export function TopBar({ onToggleSidebar }: TopBarProps) {
               </svg>
             </button>
           )}
-          <Link href="/dashboard">
+          <Link href="/reports/campaign-overlap">
             <Logo className="h-7 w-auto text-ink" />
           </Link>
         </div>

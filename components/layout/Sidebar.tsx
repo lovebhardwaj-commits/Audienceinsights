@@ -22,7 +22,7 @@ interface MenuItem {
 }
 
 const MENU: MenuItem[] = [
-  { label: "Home", icon: HomeIcon, href: "/dashboard" },
+  { label: "Home", icon: HomeIcon, href: "/reports/campaign-overlap" },
   { label: "Ads", icon: PenToolIcon, href: "#" },
   { label: "My Collection", collapsedLabel: "My", icon: FolderIcon, href: "#" },
   { label: "Alerts", icon: BellIcon, href: "#" },

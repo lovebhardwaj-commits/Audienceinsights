@@ -13,6 +13,7 @@ import { SummaryCard } from "@/components/ui/SummaryCard";
 import { ReportSummary } from "@/components/ui/ReportSummary";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { FetchingState } from "@/components/ui/FetchingState";
+import { FreshnessStamp } from "@/components/ui/FreshnessStamp";
 import Link from "next/link";
 import { formatCompactNumber, formatCurrency, formatNumber, formatPercent } from "@/lib/format";
 import { creativeSegmentInsights } from "@/lib/insights";
@@ -38,7 +39,7 @@ export default function CreativeSegmentsPage() {
   const [range, setRange] = useReportRange("creative-segments", 1);
   const [level, setLevel] = useState<EntityLevel>("ad");
   const currentUrlRef = useRef<string | null>(null);
-  const { loading, isInitialLoad, data, error, errorCode, run } = useJsonReport<{ data: CreativeSegmentsReport }>();
+  const { loading, isInitialLoad, data, error, errorCode, fetchedAt, run } = useJsonReport<{ data: CreativeSegmentsReport }>();
 
   useEffect(() => {
     if (!selectedAccountId || !range) return;
@@ -115,8 +116,8 @@ export default function CreativeSegmentsPage() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold text-slate-900">Segments by Entity</h1>
-          <p className="mt-1 text-sm text-slate-500">Which campaigns, adsets, and ads reach the most genuinely new audiences.</p>
+          <h1 className="text-lg font-bold text-ink">Segments by Entity</h1>
+          <div className="mt-0.5"><FreshnessStamp fetchedAt={fetchedAt} /></div>
         </div>
         <div className="flex items-center gap-2">
           <DateRangePicker value={range} onChange={setRange} />

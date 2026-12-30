@@ -9,7 +9,7 @@ export default async function Home({
 }) {
   const session = await getSession();
   if (session.accessToken || session.demo) {
-    redirect("/dashboard");
+    redirect("/reports/campaign-overlap");
   }
 
   const { error } = await searchParams;

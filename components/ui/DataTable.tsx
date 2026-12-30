@@ -23,6 +23,8 @@ interface DataTableProps<T> {
   defaultSortKey?: string;
   defaultSortDir?: "asc" | "desc";
   searchable?: boolean;
+  /** Start collapsed behind a "Show raw data" toggle */
+  collapsed?: boolean;
 }
 
 function toCsvValue(value: string | number): string {
@@ -57,7 +59,9 @@ export function DataTable<T>({
   defaultSortKey,
   defaultSortDir = "desc",
   searchable = true,
+  collapsed = false,
 }: DataTableProps<T>) {
+  const [isOpen, setIsOpen] = useState(!collapsed);
   const [sortKey, setSortKey] = useState<string | undefined>(defaultSortKey);
   const [sortDir, setSortDir] = useState<"asc" | "desc">(defaultSortDir);
   const [query, setQuery] = useState("");
@@ -115,6 +119,20 @@ export function DataTable<T>({
     URL.revokeObjectURL(url);
     setJustExported(true);
     setTimeout(() => setJustExported(false), 2000);
+  }
+
+  if (collapsed && !isOpen) {
+    return (
+      <button
+        onClick={() => setIsOpen(true)}
+        className="flex w-full items-center gap-2 rounded-xl border border-hairline bg-surface-card px-5 py-3 text-sm font-medium text-ink-secondary transition-colors hover:text-ink hover:border-brand-500/40"
+      >
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+        Show raw data ({rows.length} {rows.length === 1 ? "row" : "rows"})
+      </button>
+    );
   }
 
   return (

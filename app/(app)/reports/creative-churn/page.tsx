@@ -356,9 +356,8 @@ export default function CreativeChurnPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold text-slate-900">Creative Churn</h1>
-          <p className="mt-1 text-sm text-slate-500">How fast new creatives replace old ones in your ad spend.</p>
-          <div className="mt-1"><FreshnessStamp fetchedAt={fetchedAt} /></div>
+          <h1 className="text-lg font-bold text-ink">Creative Churn</h1>
+          <div className="mt-0.5"><FreshnessStamp fetchedAt={fetchedAt} /></div>
         </div>
         <div className="flex items-center gap-2">
           <DateRangePicker value={range} onChange={setRange} />
@@ -397,7 +396,7 @@ export default function CreativeChurnPage() {
       {range && (
         <div className="animate-fade-in">
           {/* ── 1. KPI strip ──────────────────────────────────────────── */}
-          <div className={`mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 transition-opacity duration-200 ${loading && !isInitialLoad ? "opacity-50 pointer-events-none" : ""}`}>
+          <div className={`mt-4 grid grid-cols-2 gap-3 transition-opacity duration-200 ${loading && !isInitialLoad ? "opacity-50 pointer-events-none" : ""}`}>
             <SummaryCard
               label="Active Creatives"
               value={kpis ? formatNumber(kpis.activeCreatives) : "—"}
@@ -405,15 +404,9 @@ export default function CreativeChurnPage() {
               loading={isInitialLoad}
             />
             <SummaryCard
-              label="Newest Cohort Share"
-              value={kpis ? formatPercent(kpis.newestShare) : "—"}
-              sublabel={kpis?.newestCohortLabel ?? "most recent launch month"}
-              loading={isInitialLoad}
-            />
-            <SummaryCard
               label="Legacy Creative Share"
               value={kpis ? formatPercent(kpis.oldestShare) : "—"}
-              sublabel="spend on pre-window ads"
+              sublabel="spend still going to pre-window ads"
               loading={isInitialLoad}
             />
           </div>
@@ -696,6 +689,7 @@ export default function CreativeChurnPage() {
               filename="creative-churn"
               defaultSortKey="label"
               defaultSortDir="desc"
+              collapsed
             />
           </div>
         </div>

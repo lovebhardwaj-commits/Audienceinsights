@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   const returnToRaw = cookieStore.get("oauth_return_to")?.value;
   cookieStore.delete("oauth_return_to");
   // Re-validate the stored path (defense in depth against open-redirect).
-  const returnTo = returnToRaw && returnToRaw.startsWith("/") && !returnToRaw.startsWith("//") ? returnToRaw : "/dashboard";
+  const returnTo = returnToRaw && returnToRaw.startsWith("/") && !returnToRaw.startsWith("//") ? returnToRaw : "/reports/campaign-overlap";
 
   if (errorDescription) {
     return NextResponse.redirect(new URL(`/?error=${encodeURIComponent(errorDescription)}`, request.url));
